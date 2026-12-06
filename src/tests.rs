@@ -131,6 +131,38 @@ fn fitting_job_bypasses_blocked_head() {
 }
 
 #[test]
+fn equal_duration_job_prefers_lower_cpu_cost() {
+    let mut policy = Solution::default();
+    for (id, cost) in [(1, 35), (2, 10)] {
+        policy.push(WaitingTask {
+            task: Task {
+                id,
+                kind: if cost == 35 {
+                    TaskKind::Cpu
+                } else {
+                    TaskKind::Io
+                },
+                duration_ms: 100,
+                cpu_cost: cost,
+            },
+            arrived_at: Duration::ZERO,
+        });
+    }
+
+    let selected = policy
+        .pop(
+            Capacity {
+                slots: 8,
+                budget: 100,
+            },
+            Duration::ZERO,
+        )
+        .unwrap();
+    assert_eq!(selected.task.id, 2);
+    assert_eq!(policy.len(), 1);
+}
+
+#[test]
 fn empty_queue_shuts_down_cleanly() {
     let result = run_tasks(VecDeque::new(), Duration::ZERO);
     assert_eq!(result.counters.completed, 0);

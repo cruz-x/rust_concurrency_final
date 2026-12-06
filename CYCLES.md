@@ -59,3 +59,17 @@ changes:
 - baseline took 191.481 seconds, while the longest-first solution took 191.494 seconds
 - the result was a 0.01% slowdown, or 13 ms, so I reverted the change
 - restored the shortest-fitting-job policy from cycle two
+
+
+-- fifth cycle:
+
+* ran all tests, 19 passed, 1 ignored *
+
+* improved the shortest-fitting-job policy with a CPU-cost tie-breaker 
+
+changes:
+
+- changed pop() func to use job duration as the primary choice
+- when durations are equal, lower CPU cost is now chosen to use the budget more efficiently
+- added a test called equal_duration_job_prefers_lower_cpu_cost
+- this test verifies that a 10-cost job is selected instead of a 35-cost job when durations match

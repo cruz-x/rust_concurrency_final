@@ -22,11 +22,17 @@ impl Policy for Solution {
     fn pop(&mut self, f: Capacity, _t: Duration) -> Option<WaitingTask> {
         let mut selected = None;
         let mut selected_duration = u64::MAX;
+        let mut selected_cost = u32::MAX;
 
         for (index, job) in self.q.iter().enumerate() {
-            if f.fits(job) && job.task.duration_ms < selected_duration {
-                selected = Some(index);
-                selected_duration = job.task.duration_ms;
+            if f.fits(job) {
+                let duration = job.task.duration_ms;
+                let cost = job.task.cpu_cost;
+                if (duration, cost) < (selected_duration, selected_cost) {
+                    selected = Some(index);
+                    selected_duration = duration;
+                    selected_cost = cost;
+                }
             }
         }
 
