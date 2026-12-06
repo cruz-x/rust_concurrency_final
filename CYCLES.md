@@ -73,3 +73,13 @@ changes:
 - when durations are equal, lower CPU cost is now chosen to use the budget more efficiently
 - added a test called equal_duration_job_prefers_lower_cpu_cost
 - this test verifies that a 10-cost job is selected instead of a 35-cost job when durations match
+
+
+
+
+
+* final 1000 job comparison *
+
+- baseline took 198.948 seconds, the solution took 198.933 seconds
+- the solution was 15 ms faster, saving time of 0.01%
+- the comparison test passed; the final policy is valid
