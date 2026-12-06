@@ -47,3 +47,15 @@ changes:
 
 -- fourth cycle:
 
+* ran all tests, 18 passed, 1 was ignored 
+
+* tested a longest-duration-first fitting policy against baseline 
+
+changes:
+
+- changed pop() to look through waiting jobs and select the longest fitting job instead of the shortest fitting job
+- added a test to verify that a later 200 ms CPU job is selected before an older 20 ms IO job
+- ran the 1000-job release comparison
+- baseline took 191.481 seconds, while the longest-first solution took 191.494 seconds
+- the result was a 0.01% slowdown, or 13 ms, so I reverted the change
+- restored the shortest-fitting-job policy from cycle two
