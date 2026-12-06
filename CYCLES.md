@@ -65,7 +65,7 @@ changes:
 
 * ran all tests, 19 passed, 1 ignored *
 
-* improved the shortest-fitting-job policy with a CPU-cost tie-breaker 
+* improved the shortest-fitting-job policy with a cpu-cost tie-breaker 
 
 changes:
 
