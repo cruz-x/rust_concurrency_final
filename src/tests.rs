@@ -96,6 +96,41 @@ fn zero_cost_tasks_still_need_worker_slots() {
 }
 
 #[test]
+fn fitting_job_bypasses_blocked_head() {
+    let mut policy = Solution::default();
+    policy.push(WaitingTask {
+        task: Task {
+            id: 1,
+            kind: TaskKind::Cpu,
+            duration_ms: 200,
+            cpu_cost: 35,
+        },
+        arrived_at: Duration::ZERO,
+    });
+    policy.push(WaitingTask {
+        task: Task {
+            id: 2,
+            kind: TaskKind::Io,
+            duration_ms: 20,
+            cpu_cost: 10,
+        },
+        arrived_at: Duration::ZERO,
+    });
+
+    let selected = policy
+        .pop(
+            Capacity {
+                slots: 8,
+                budget: 30,
+            },
+            Duration::ZERO,
+        )
+        .unwrap();
+    assert_eq!(selected.task.id, 2);
+    assert_eq!(policy.len(), 1);
+}
+
+#[test]
 fn empty_queue_shuts_down_cleanly() {
     let result = run_tasks(VecDeque::new(), Duration::ZERO);
     assert_eq!(result.counters.completed, 0);
